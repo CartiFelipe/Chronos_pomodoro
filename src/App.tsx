@@ -1,9 +1,15 @@
-function App() {
+import "./styles/theme.css";
+import "./styles/global.css";
+
+import { Container } from "./components/Container";
+import { Logo } from "./components/Logo";
+
+export function App() {
   return (
     <>
-      <h1>caio</h1>
+      <Container>
+        <Logo />
+      </Container>
     </>
   );
 }
-
-export default App;
