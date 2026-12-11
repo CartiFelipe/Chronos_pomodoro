@@ -21,7 +21,6 @@ export default function Form() {
       </div>
 
       <div className={style.formRow}>
-        <p>Ciclos</p>
         <Cycles />
       </div>
 
