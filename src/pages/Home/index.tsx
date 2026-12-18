@@ -1,10 +1,16 @@
 import { Container } from "@/components/Container";
-import { Heading } from "@/components/Heading";
+import { CountDown } from "./components/CountDown";
+import { TaskForm } from "./components/TaskForm";
 
 export function Home() {
   return (
-    <Container>
-      <Heading>Chronos Pomodoro</Heading>
-    </Container>
+    <>
+      <Container>
+        <CountDown />
+      </Container>
+      <Container>
+        <TaskForm />
+      </Container>
+    </>
   );
 }
