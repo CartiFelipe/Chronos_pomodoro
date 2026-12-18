@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>chronos</title>
+    <meta name="description" content="Chronos Pomodoro: timer de foco e descanso com histórico de tarefas." />
+    <title>Chronos Pomodoro</title>
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, evitando o "flash" do tema errado.
+      (function () {
+        try {
+          var theme = localStorage.getItem("chronos:theme");
+          if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Chronos Pomodoro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Timer Pomodoro feito com React 19, TypeScript e Vite. Ele alterna ciclos de foco e descanso, guarda o histórico de tarefas no navegador e continua contando com precisão mesmo com a aba em segundo plano, graças a um Web Worker.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Comando             | O que faz                             |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Servidor de desenvolvimento           |
+| `npm run build`     | Checagem de tipos e build de produção |
+| `npm run preview`   | Serve o build de produção             |
+| `npm run lint`      | ESLint                                |
+| `npm run typecheck` | Só a checagem de tipos                |
+| `npm test`          | Testes unitários (Vitest)             |
+| `npm run format`    | Formata o código com Prettier         |
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estrutura
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+  app/          composição da aplicação: App, rotas, providers
+  layouts/      layout persistente (Logo, Menu, Footer + <Outlet />)
+  pages/        uma pasta por rota; páginas só compõem componentes e hooks
+  components/   componentes de UI reutilizáveis, sem regra de negócio
+  features/     regra de negócio agrupada por domínio
+    theme/      tema claro/escuro
+    tasks/      modelo, reducer, persistência e contexto das tarefas
+    timer/      Web Worker, store da contagem regressiva e hooks
+  lib/          adaptadores de bibliotecas externas (toasts, datas)
+  styles/       tema (variáveis CSS) e estilos globais
 ```
+
+Imports usam o alias `@/` (por exemplo, `@/features/tasks`).
